@@ -1,15 +1,17 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu as MenuIcon, User, Coffee } from 'lucide-react';
+import { Menu as MenuIcon, User, Coffee, Home, ShoppingCart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import Logo from '../icons/logo';
 
 const navLinks = [
+  { href: '/', label: 'Home', icon: Home },
   { href: '/menu', label: 'Menu', icon: Coffee },
   { href: '/profile', label: 'Profile', icon: User },
+  { href: '/cart', label: 'Cart', icon: ShoppingCart },
 ];
 
 export default function Header() {
