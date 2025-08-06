@@ -13,7 +13,7 @@ export default async function Home() {
       <section className="relative h-[60vh] md:h-[70vh] w-full flex items-center justify-center text-center text-white">
         <Image
           src="https://placehold.co/1600x900.png"
-          alt="Warm and inviting interior of Café AURA"
+          alt="A beautiful cup of coffee with latte art"
           data-ai-hint="latte art"
           fill
           className="object-cover"
