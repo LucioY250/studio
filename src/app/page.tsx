@@ -14,7 +14,7 @@ export default async function Home() {
         <Image
           src="https://placehold.co/1600x900.png"
           alt="Warm and inviting interior of Café AURA"
-          data-ai-hint="cafe interior"
+          data-ai-hint="latte art"
           fill
           className="object-cover"
           priority
@@ -40,9 +40,9 @@ export default async function Home() {
       <section className="w-full py-12 md:py-20 bg-background">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-headline text-center text-foreground mb-10">
-            Favorites of the Month
+            Favoritos del Mes
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 justify-center">
             {featuredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

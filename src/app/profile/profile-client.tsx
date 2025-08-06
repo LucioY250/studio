@@ -85,18 +85,11 @@ export default function ProfileClient({ userProfile }: { userProfile: UserProfil
           </Card>
           <Card className="md:col-span-2">
              <CardHeader>
-                <CardTitle className="font-headline flex items-center gap-2"><Gift className="w-5 h-5 text-primary"/>Loyalty Program</CardTitle>
-                <CardDescription>Earn points with every purchase and get free coffee!</CardDescription>
+                <CardTitle className="font-headline flex items-center gap-2"><Gift className="w-5 h-5 text-primary"/>Programa de Lealtad</CardTitle>
+                <CardDescription>Puntos acumulados: {userProfile.loyaltyPoints}</CardDescription>
              </CardHeader>
              <CardContent>
-                <div className="flex justify-between items-center mb-2 font-body">
-                    <span className="text-muted-foreground">Your Points</span>
-                    <span className="font-bold text-primary">{userProfile.loyaltyPoints} / 10</span>
-                </div>
-                <Progress value={userProfile.loyaltyPoints * 10} className="w-full" />
-                <p className="text-sm text-muted-foreground mt-2 text-center">
-                    {10 - userProfile.loyaltyPoints} more points until your next free coffee!
-                </p>
+                <Button>Ver mis puntos</Button>
              </CardContent>
           </Card>
         </div>

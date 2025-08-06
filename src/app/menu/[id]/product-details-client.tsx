@@ -61,7 +61,7 @@ export default function ProductDetailsClient({ product }: { product: Product }) 
       {hasCustomization && <Separator />}
 
       <Button onClick={handleAddToOrder} size="lg" className="w-full md:w-auto md:self-start text-lg font-bold">
-        Add to Order
+        Añadir al Carrito
       </Button>
     </div>
   );

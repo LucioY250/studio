@@ -2,18 +2,18 @@ import type { Category, Product, UserProfile } from "./types";
 
 const categories: Category[] = [
   { 
-    id: "espresso-drinks", 
-    name: "Espresso Drinks", 
+    id: "hot-coffee", 
+    name: "Café Caliente", 
     description: "Rich and intense coffee shots, and the drinks we craft with them." 
   },
   { 
-    id: "brewed-coffee", 
-    name: "Brewed Coffee", 
-    description: "Smooth, aromatic coffee brewed to perfection using various methods."
+    id: "cold-coffee", 
+    name: "Café Frío", 
+    description: "Smooth, aromatic coffee brewed to perfection and served cold."
   },
   { 
-    id: "pastries", 
-    name: "Pastries & Sweets", 
+    id: "desserts", 
+    name: "Postres", 
     description: "Handcrafted pastries and sweets to complement your coffee."
   },
 ];
@@ -27,11 +27,11 @@ const products: Product[] = [
     price: 3.00,
     image: "https://placehold.co/400x400.png",
     imageHint: "espresso shot",
-    category: "espresso-drinks",
+    category: "hot-coffee",
     featured: true,
     ingredients: ["100% Arabica Coffee Beans"],
     customization: {
-      size: ["Single", "Double"],
+      size: ["Pequeño", "Mediano", "Grande"],
       milk: [],
     },
   },
@@ -43,9 +43,9 @@ const products: Product[] = [
     price: 4.50,
     image: "https://placehold.co/400x400.png",
     imageHint: "cappuccino foam",
-    category: "espresso-drinks",
+    category: "hot-coffee",
     customization: {
-      size: ["Regular (8oz)", "Large (12oz)"],
+      size: ["Pequeño", "Mediano", "Grande"],
       milk: ["Whole Milk", "Skim Milk", "Oat Milk", "Almond Milk"],
     },
   },
@@ -57,10 +57,10 @@ const products: Product[] = [
     price: 5.00,
     image: "https://placehold.co/400x400.png",
     imageHint: "latte art",
-    category: "espresso-drinks",
+    category: "hot-coffee",
     featured: true,
     customization: {
-      size: ["Regular (12oz)", "Large (16oz)"],
+      size: ["Pequeño", "Mediano", "Grande"],
       milk: ["Whole Milk", "Skim Milk", "Oat Milk", "Almond Milk"],
     },
   },
@@ -72,9 +72,9 @@ const products: Product[] = [
     price: 6.00,
     image: "https://placehold.co/400x400.png",
     imageHint: "pour over coffee",
-    category: "brewed-coffee",
+    category: "hot-coffee",
     customization: {
-      size: ["Standard (12oz)"],
+      size: ["Pequeño", "Mediano", "Grande"],
       milk: [],
     },
   },
@@ -86,10 +86,10 @@ const products: Product[] = [
     price: 5.50,
     image: "https://placehold.co/400x400.png",
     imageHint: "iced coffee glass",
-    category: "brewed-coffee",
+    category: "cold-coffee",
     featured: true,
     customization: {
-      size: ["Regular (16oz)", "Large (20oz)"],
+      size: ["Pequeño", "Mediano", "Grande"],
       milk: ["Whole Milk", "Skim Milk", "Oat Milk", "Almond Milk", "None"],
     },
   },
@@ -101,9 +101,11 @@ const products: Product[] = [
     price: 4.75,
     image: "https://placehold.co/400x400.png",
     imageHint: "almond croissant",
-    category: "pastries",
-    featured: true,
-    ingredients: ["Flour", "Butter", "Almonds", "Sugar", "Eggs"],
+    category: "desserts",
+    customization: {
+      size: [],
+      milk: [],
+    }
   },
   {
     id: "chocolate-chip-cookie",
@@ -113,7 +115,11 @@ const products: Product[] = [
     price: 3.50,
     image: "https://placehold.co/400x400.png",
     imageHint: "chocolate cookie",
-    category: "pastries",
+    category: "desserts",
+    customization: {
+      size: [],
+      milk: [],
+    }
   },
 ];
 
@@ -158,7 +164,7 @@ export const getProductsByCategory = async (): Promise<{ category: Category; pro
 };
 
 export const getFeaturedProducts = async (): Promise<Product[]> => {
-  return new Promise(resolve => resolve(products.filter(p => p.featured)));
+  return new Promise(resolve => resolve(products.filter(p => p.featured).slice(0,3)));
 };
 
 export const getProductById = async (id: string): Promise<Product | undefined> => {
